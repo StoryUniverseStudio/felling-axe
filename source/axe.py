@@ -7,8 +7,8 @@ import bpy, math
 NAME = 'Felling axe'; BIG = dict(Eye_length=.046, Eye_width=.019, Eye_point=.3)
 # type: (ready-made head, its settings, ready-made handle, its settings). The settings repeat the ready-made ones, and build.py stops if they differ
 TYPES = {
-    'Felling axe': ('Felling axe 195', dict(Seed=1, Length=.195, Body_height=.075, **BIG), 'Axe handle 810', dict(Seed=1, Length=.81, Eye_depth=.075, **BIG)),
-    'Later felling axe': ('Felling axe 195', dict(Seed=1, Length=.195, Body_height=.075, **BIG), 'Curved axe handle 900', dict(Seed=2, Length=.9, Curve=.6, Eye_depth=.075, **BIG)),
+    'Felling axe': ('Felling axe 195', dict(Seed=1, Length=.195, Body_height=.075, Corner_radius=.005, Corner_bevel=.3, Back_rounding=.004, Blade_corners=.006, Crown=.5, **BIG), 'Axe handle 810', dict(Seed=1, Length=.81, Eye_depth=.075, **BIG)),
+    'Later felling axe': ('Felling axe 195', dict(Seed=1, Length=.195, Body_height=.075, Corner_radius=.005, Corner_bevel=.3, Back_rounding=.004, Blade_corners=.006, Crown=.5, **BIG), 'Curved axe handle 900', dict(Seed=2, Length=.9, Curve=.6, Eye_depth=.075, **BIG)),
 }
 
 
