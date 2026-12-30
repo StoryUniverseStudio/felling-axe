@@ -19,14 +19,7 @@ git clone https://github.com/StoryUniverseStudio/felling-axe
 python3 asset-format/asset_tool.py fetch felling-axe
 ```
 
-Then open one of these, or append its **Felling axe** collection, or **Later felling axe** for the curved one:
-
-| File | For | Faces |
-|---|---|---|
-| `Felling axe.blend` | Changing sizes and shapes | Depends on Detail |
-| `Felling axe - Hero.blend` | Close-ups | About 200,000 |
-| `Felling axe - Standard.blend` | Normal shots | About 4,200 |
-| `Felling axe - Background.blend` | Filling a scene | About 410 |
+Then link or append the **Felling axe** collection from `Felling axe.blend`, or **Later felling axe** from `Later felling axe.blend` for the curved one. They have no scripts inside.
 
 Move or turn it with the empty in the middle of the head. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -41,7 +34,7 @@ Move or turn it with the empty in the middle of the head. Made and tested in Ble
 
 ## Changing it
 
-Open `Felling axe.blend`, select the head or handle, and change the settings in its modifier. [Axe head](https://github.com/StoryUniverseStudio/axe-head) and [Tool handle](https://github.com/StoryUniverseStudio/tool-handle) explain them all. Each piece stands alone, so nothing else moves when you change it.
+Open the file, select the head or handle, and change the settings in its modifier. [Axe head](https://github.com/StoryUniverseStudio/axe-head) and [Tool handle](https://github.com/StoryUniverseStudio/tool-handle) explain them all. Each piece stands alone, so nothing else moves when you change it.
 
 - **A handle fits a head** when they share the same Eye length, Eye width and Eye point, and the handle's Eye depth equals the head's Body height.
 - **Detail** is set on each piece. It starts at Standard.
@@ -64,11 +57,25 @@ American felling axes of about 1800 had a short blade and a heavy, blunt back ca
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch felling-axe --build` gets the parts as well. Then, from this folder, run:
+You only need this if you change the design. It's described in `Felling axe.json` and `Later felling axe.json`, which list the parts, their settings and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from them:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch felling-axe --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "felling-axe/Felling axe.json" --make adjustable
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "felling-axe/Later felling axe.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Felling axe:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | About 200,000 |
+| Standard | Normal shots | About 4,200 |
+| Background | Filling a scene | About 410 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -92,7 +99,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -102,6 +109,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from recipes, `Felling axe.json` and `Later felling axe.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.1.1. The curved axe is now in its own file, `Later felling axe.blend`. It looks the same
 - **1.1.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.1.0:** the head is less square. Its corners, back and blade tips are rounded or bevelled, using Axe head 1.1.0
 - **1.0.0:** first version
