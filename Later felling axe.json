@@ -2,6 +2,16 @@
   "recipe": 1,
   "name": "Later felling axe",
   "size": 0.03,
+  "uses": {
+    "axe-head": "github:StoryUniverseStudio/axe-head",
+    "forged-iron": "github:StoryUniverseStudio/forged-iron",
+    "steel": "github:StoryUniverseStudio/steel",
+    "tool-handle": "github:StoryUniverseStudio/tool-handle",
+    "weathering": "github:StoryUniverseStudio/weathering",
+    "wood-hickory": "github:StoryUniverseStudio/wood-hickory",
+    "wood-oak": "github:StoryUniverseStudio/wood-oak",
+    "wooden-board": "github:StoryUniverseStudio/wooden-board"
+  },
   "parts": {"Tool handle": "tool-handle/Tool handle", "Contact grime": "weathering/Weathering", "Wooden board": "wooden-board/Wooden board", "Axe head": "axe-head/Axe head"},
   "materials": {
     "Hickory": "wood-hickory/Hickory wood",
